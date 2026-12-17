@@ -319,3 +319,27 @@ button:hover {
         padding: 25px 20px;
     }
 }
+
+/* Add Study Session Design */
+
+.session-container {
+    max-width: 540px;
+}
+
+.session-back-button {
+    width: 100%;
+    padding: 13px;
+    margin: 12px 0 0;
+    border: 1px solid #deddf0;
+    border-radius: 9px;
+    background: #f5f4ff;
+    color: #5145cd;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.session-back-button:hover {
+    background: #e9e7ff;
+    color: #39309e;
+}
