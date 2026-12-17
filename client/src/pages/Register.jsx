@@ -7,6 +7,7 @@ function Register() {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
     const [message, setMessage] = useState("");
 
     const navigate = useNavigate();
@@ -35,55 +36,92 @@ function Register() {
     };
 
     return (
-        <div className="dashboard">
-            <header className="dashboard-header">
+        <div className="auth-page">
+
+            <header className="auth-header">
                 <h1>Smart Study Planner</h1>
                 <p>Start planning your learning journey today.</p>
             </header>
 
-            <main className="dashboard-content">
-                <section className="dashboard-card">
-                    <h2>Create Account</h2>
+            <main className="auth-container">
+
+                <section className="auth-card">
+
+                    <div className="auth-heading">
+                        <h2>Create Your Account</h2>
+                        <p>Join us and organize your study schedule</p>
+                    </div>
 
                     <form onSubmit={handleRegister}>
-                        <input
-                            type="text"
-                            placeholder="Enter Name"
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
-                            required
-                        />
 
-                        <input
-                            type="email"
-                            placeholder="Enter Email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            required
-                        />
+                        <div className="auth-field">
+                            <label>Full Name</label>
+                            <input
+                                type="text"
+                                placeholder="Enter your full name"
+                                value={name}
+                                onChange={(e) => setName(e.target.value)}
+                                required
+                            />
+                        </div>
 
-                        <input
-                            type="password"
-                            placeholder="Enter Password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            required
-                        />
+                        <div className="auth-field">
+                            <label>Email Address</label>
+                            <input
+                                type="email"
+                                placeholder="Enter your email address"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                required
+                            />
+                        </div>
 
-                        <button type="submit">
-                            Register
+                        <div className="auth-field">
+                            <label>Password</label>
+
+                            <div className="password-wrapper">
+                                <input
+                                    type={showPassword ? "text" : "password"}
+                                    placeholder="Create a password"
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    required
+                                />
+
+                                <button
+                                    type="button"
+                                    className="password-toggle"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                >
+                                    {showPassword ? "Hide" : "Show"}
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" className="auth-button">
+                            Create Account
                         </button>
+
+                    </form>
+
+                    <div className="auth-footer">
+                        <p>Already have an account?</p>
 
                         <button
                             type="button"
+                            className="auth-link"
                             onClick={() => navigate("/login")}
                         >
-                            Already have an account? Login
+                            Login Here
                         </button>
-                    </form>
+                    </div>
 
-                    <p>{message}</p>
+                    {message && (
+                        <p className="auth-message">{message}</p>
+                    )}
+
                 </section>
+
             </main>
         </div>
     );

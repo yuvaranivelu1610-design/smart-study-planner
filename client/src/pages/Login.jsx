@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import API from "../api";
@@ -5,6 +6,7 @@ import API from "../api";
 function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
     const [message, setMessage] = useState("");
 
     const navigate = useNavigate();
@@ -35,47 +37,81 @@ function Login() {
     };
 
     return (
-        <div className="dashboard">
-            <header className="dashboard-header">
+        <div className="auth-page">
+
+            <header className="auth-header">
                 <h1>Smart Study Planner</h1>
                 <p>Welcome back! Continue your learning journey.</p>
             </header>
 
-            <main className="dashboard-content">
-                <section className="dashboard-card">
-                    <h2>Login</h2>
+            <main className="auth-container">
+
+                <section className="auth-card">
+
+                    <div className="auth-heading">
+                        <h2>Welcome Back!</h2>
+                        <p>Login to access your study dashboard</p>
+                    </div>
 
                     <form onSubmit={handleLogin}>
-                        <input
-                            type="email"
-                            placeholder="Enter Email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            required
-                        />
 
-                        <input
-                            type="password"
-                            placeholder="Enter Password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            required
-                        />
+                        <div className="auth-field">
+                            <label>Email Address</label>
+                            <input
+                                type="email"
+                                placeholder="Enter your email address"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                required
+                            />
+                        </div>
 
-                        <button type="submit">
-                            Login
+                        <div className="auth-field">
+                            <label>Password</label>
+
+                            <div className="password-wrapper">
+                                <input
+                                    type={showPassword ? "text" : "password"}
+                                    placeholder="Enter your password"
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    required
+                                />
+
+                                <button
+                                    type="button"
+                                    className="password-toggle"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                >
+                                    {showPassword ? "Hide" : "Show"}
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" className="auth-button">
+                            Login to Account
                         </button>
+
+                    </form>
+
+                    <div className="auth-footer">
+                        <p>Don't have an account?</p>
 
                         <button
                             type="button"
+                            className="auth-link"
                             onClick={() => navigate("/")}
                         >
                             Create New Account
                         </button>
-                    </form>
+                    </div>
 
-                    <p>{message}</p>
+                    {message && (
+                        <p className="auth-message">{message}</p>
+                    )}
+
                 </section>
+
             </main>
         </div>
     );
