@@ -14,7 +14,8 @@ const app = express();
 app.use(cors({
     origin: [
         "http://localhost:5173",
-        "https://smart-study-planner-2abuhrarn-yuvarani-ecommerce.vercel.app"
+        "https://smart-study-planner-2abuhrarn-yuvarani-ecommerce.vercel.app",
+        "https://smart-study-planner-app-orpin.vercel.app"
     ]
 }));
 
